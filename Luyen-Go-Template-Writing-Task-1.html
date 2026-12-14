@@ -1,0 +1,680 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Luyện Gõ Thuộc Lòng — VSTEP Writing Task 1</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600&family=Cormorant+Garamond:wght@600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg-paper: #FAF8F5;
+      --bg-card: #FFFFFF;
+      --bg-soft: #F3EFEA;
+      --ink: #1F2421;
+      --ink-muted: #78807A;
+      --accent: #3B5249;
+      --accent-soft: #E9EFEA;
+      --gold: #A68A56;
+      --border: #E5DFD7;
+      --correct: #2F6B4F;
+      --correct-bg: #EAF3EE;
+      --wrong: #B83B3B;
+      --wrong-bg: #FBEAEA;
+      --radius: 14px;
+      --shadow: 0 10px 34px rgba(31, 36, 33, 0.05);
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      padding: 36px 20px 60px;
+      background: var(--bg-paper);
+      color: var(--ink);
+      font-family: "Be Vietnam Pro", -apple-system, BlinkMacSystemFont, sans-serif;
+      font-size: 14px;
+      line-height: 1.6;
+    }
+
+    .container {
+      max-width: 860px;
+      margin: 0 auto;
+    }
+
+    header {
+      text-align: center;
+      margin-bottom: 26px;
+      padding-bottom: 18px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .eyebrow {
+      font-size: 11px;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--gold);
+      font-weight: 600;
+      margin-bottom: 6px;
+    }
+
+    h1 {
+      font-family: "Cormorant Garamond", Georgia, serif;
+      font-size: 32px;
+      font-weight: 700;
+      color: var(--accent);
+      margin: 0 0 6px;
+    }
+
+    header p {
+      margin: 0;
+      color: var(--ink-muted);
+      font-size: 13.5px;
+    }
+
+    /* Thanh lọc nhóm câu */
+    .controls {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 18px;
+    }
+
+    .pill-group {
+      display: flex;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+
+    .pill {
+      background: var(--bg-soft);
+      border: 1px solid transparent;
+      color: var(--ink-muted);
+      padding: 6px 13px;
+      border-radius: 999px;
+      font-size: 12.5px;
+      font-weight: 500;
+      cursor: pointer;
+      font-family: inherit;
+      transition: all 0.2s ease;
+    }
+
+    .pill.active {
+      background: var(--accent);
+      color: #fff;
+    }
+
+    /* Thẻ luyện tập chính */
+    .stage {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 28px 30px;
+      box-shadow: var(--shadow);
+      margin-bottom: 20px;
+    }
+
+    .stage-meta {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 14px;
+      padding-bottom: 12px;
+      border-bottom: 1px dashed var(--border);
+    }
+
+    .sentence-tag {
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--accent);
+      background: var(--accent-soft);
+      padding: 4px 11px;
+      border-radius: 999px;
+    }
+
+    .stats {
+      display: flex;
+      gap: 18px;
+      font-size: 12.5px;
+      color: var(--ink-muted);
+    }
+
+    .stats strong {
+      color: var(--ink);
+      font-weight: 600;
+    }
+
+    .vi-meaning {
+      font-size: 13px;
+      color: var(--ink-muted);
+      margin-bottom: 12px;
+      font-style: italic;
+    }
+
+    /* Khung câu mẫu có hiệu ứng mờ khi bấm Bắt đầu */
+    .target-wrap {
+      position: relative;
+      margin-bottom: 16px;
+    }
+
+    .target-box {
+      font-family: "JetBrains Mono", "SF Mono", Menlo, monospace;
+      font-size: 16.5px;
+      line-height: 1.8;
+      background: #FFFEFA;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 18px 20px;
+      color: var(--ink);
+      transition: filter 0.35s ease, opacity 0.35s ease;
+      word-break: break-word;
+    }
+
+    .target-box.blurred {
+      filter: blur(7px);
+      opacity: 0.14;
+      user-select: none;
+    }
+
+    .blur-caption {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 13px;
+      color: var(--ink-muted);
+      font-style: italic;
+      pointer-events: none;
+      opacity: 0;
+      transition: opacity 0.25s ease;
+    }
+
+    .target-wrap.is-typing .blur-caption {
+      opacity: 1;
+    }
+
+    /* Ô nhập liệu */
+    .typing-input {
+      width: 100%;
+      font-family: "JetBrains Mono", "SF Mono", Menlo, monospace;
+      font-size: 15.5px;
+      line-height: 1.6;
+      padding: 14px 16px;
+      border: 1.5px solid var(--border);
+      border-radius: 10px;
+      background: var(--bg-paper);
+      color: var(--ink);
+      transition: border-color 0.2s, background 0.2s, opacity 0.2s;
+    }
+
+    .typing-input:focus {
+      outline: none;
+      border-color: var(--accent);
+      background: #fff;
+    }
+
+    .typing-input:disabled {
+      opacity: 0.55;
+      cursor: not-allowed;
+      background: var(--bg-soft);
+    }
+
+    /* Hộp kết quả Đúng / Sai */
+    .result-box {
+      margin-top: 14px;
+      padding: 14px 18px;
+      border-radius: 10px;
+      font-size: 13.5px;
+      display: none;
+    }
+
+    .result-box.correct {
+      display: block;
+      background: var(--correct-bg);
+      border: 1px solid #b7dac7;
+      color: var(--correct);
+    }
+
+    .result-box.wrong {
+      display: block;
+      background: var(--wrong-bg);
+      border: 1px solid #ecc0c0;
+      color: var(--wrong);
+    }
+
+    .result-title {
+      font-weight: 600;
+      margin-bottom: 6px;
+    }
+
+    .diff-line {
+      font-family: "JetBrains Mono", monospace;
+      font-size: 13.5px;
+      line-height: 1.7;
+      color: var(--ink);
+      background: rgba(255, 255, 255, 0.7);
+      padding: 8px 12px;
+      border-radius: 6px;
+      margin-top: 6px;
+      word-break: break-word;
+    }
+
+    .diff-ok { color: var(--correct); }
+    .diff-err {
+      color: var(--wrong);
+      background: #f8d4d4;
+      padding: 0 3px;
+      border-radius: 3px;
+      text-decoration: underline;
+    }
+
+    .stage-actions {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 18px;
+    }
+
+    .btn-row {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .btn {
+      padding: 9px 16px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: #fff;
+      color: var(--ink);
+      font-family: inherit;
+      font-size: 13px;
+      font-weight: 500;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .btn:hover { background: var(--bg-soft); }
+
+    .btn-primary {
+      background: var(--accent);
+      color: #fff;
+      border-color: var(--accent);
+    }
+    .btn-primary:hover { background: #2d4039; }
+
+    .btn-gold {
+      background: var(--gold);
+      color: #fff;
+      border-color: var(--gold);
+    }
+    .btn-gold:hover { background: #8f7546; }
+
+    /* Danh sách câu mẫu */
+    .list-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 18px 22px;
+      box-shadow: var(--shadow);
+    }
+
+    .list-title {
+      font-family: "Cormorant Garamond", Georgia, serif;
+      font-size: 19px;
+      font-weight: 700;
+      color: var(--accent);
+      margin: 0 0 12px;
+    }
+
+    .sentence-list {
+      display: grid;
+      gap: 8px;
+    }
+
+    .s-item {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 9px 12px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: var(--bg-paper);
+      cursor: pointer;
+      font-size: 12.5px;
+      transition: all 0.15s ease;
+    }
+
+    .s-item:hover { border-color: var(--accent); }
+    .s-item.current {
+      border-color: var(--accent);
+      background: var(--accent-soft);
+    }
+    .s-item.done .s-check { color: var(--correct); font-weight: 700; }
+    .s-check { width: 18px; text-align: center; color: var(--ink-muted); }
+    .s-label { font-weight: 600; color: var(--accent); min-width: 120px; }
+    .s-preview {
+      color: var(--ink-muted);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      font-family: "JetBrains Mono", monospace;
+      font-size: 12px;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <div class="eyebrow">VSTEP Writing Task 1</div>
+      <h1>Luyện Gõ Thuộc Lòng Câu Mẫu</h1>
+      <p>Đọc kỹ câu mẫu → Bấm <b>Bắt đầu</b> (chữ sẽ mờ đi) → Gõ lại theo trí nhớ → Bấm <b>Submit</b> để kiểm tra.</p>
+    </header>
+
+    <div class="controls">
+      <div class="pill-group" id="groupTabs">
+        <button class="pill active" onclick="setGroup('all', this)">Tất cả (13 câu)</button>
+        <button class="pill" onclick="setGroup('open', this)">Mở bài</button>
+        <button class="pill" onclick="setGroup('body', this)">Thân bài</button>
+        <button class="pill" onclick="setGroup('close', this)">Kết bài</button>
+      </div>
+      <div class="stats">
+        <span>Đã thuộc: <strong id="doneStat">0/13</strong></span>
+      </div>
+    </div>
+
+    <section class="stage">
+      <div class="stage-meta">
+        <span class="sentence-tag" id="sentenceTag">Câu 1 / 13</span>
+        <span style="font-size:12px; color:var(--ink-muted);" id="phaseHint">Bước 1: Đọc và ghi nhớ câu mẫu</span>
+      </div>
+
+      <div class="vi-meaning" id="viMeaning"></div>
+
+      <div class="target-wrap" id="targetWrap">
+        <div class="target-box" id="targetBox"></div>
+        <div class="blur-caption">Câu mẫu đã được làm mờ — hãy gõ lại theo trí nhớ của bạn</div>
+      </div>
+
+      <textarea
+        id="typingInput"
+        class="typing-input"
+        rows="2"
+        placeholder="Bấm 'Bắt đầu' ở bên dưới để mở khóa ô gõ..."
+        disabled
+        autocomplete="off"
+        autocorrect="off"
+        autocapitalize="off"
+        spellcheck="false"
+      ></textarea>
+
+      <div id="resultBox" class="result-box"></div>
+
+      <div class="stage-actions">
+        <div class="btn-row">
+          <button class="btn" onclick="prevSentence()">← Câu trước</button>
+          <button class="btn btn-primary" id="startBtn" onclick="startTyping()">Bắt đầu</button>
+          <button class="btn btn-gold" id="submitBtn" onclick="submitAnswer()" style="display:none;">Submit</button>
+          <button class="btn" id="reviewBtn" onclick="resetToPreview()" style="display:none;">Xem lại mẫu</button>
+        </div>
+        <div class="btn-row">
+          <button class="btn" onclick="nextSentence()">Câu tiếp theo →</button>
+        </div>
+      </div>
+    </section>
+
+    <section class="list-card">
+      <h2 class="list-title">Danh sách câu mẫu trong Template</h2>
+      <div class="sentence-list" id="sentenceList"></div>
+    </section>
+  </div>
+
+  <script>
+    const ALL_SENTENCES = [
+      {
+        id: 0, group: "open", label: "Mở bài — Câu 1",
+        vi: "Chào hỏi & xác nhận đã hiểu toàn bộ nội dung email trước đó:",
+        text: "I hope this email finds you well, and I have totally understood what you mentioned in the last email you sent to me."
+      },
+      {
+        id: 1, group: "open", label: "Mở bài — Tin tốt",
+        vi: "Nhận xét thông tin trong đề (dùng khi đề là tin vui):",
+        text: "I am over the moon when updating your information recently."
+      },
+      {
+        id: 2, group: "open", label: "Mở bài — Tin xấu",
+        vi: "Nhận xét thông tin trong đề (dùng khi đề là tin buồn/rắc rối):",
+        text: "I am so sorry when hearing about the unfortunate problems happening to you recently."
+      },
+      {
+        id: 3, group: "open", label: "Mở bài — Mục đích 1",
+        vi: "Nêu mục đích viết thư để giải quyết các vấn đề đã nêu:",
+        text: "Therefore, now I'm writing to deal with the matters that you have raised in the last email."
+      },
+      {
+        id: 4, group: "open", label: "Mở bài — Mục đích 2",
+        vi: "Nêu mục đích viết thư để trả lời các câu hỏi đã đặt ra:",
+        text: "Therefore, now I'm writing to answer some questions that you have asked in the last email."
+      },
+      {
+        id: 5, group: "body", label: "Thân bài — Ý 1",
+        vi: "Khung mở đầu vấn đề 1 và triển khai ý phụ bằng In other words:",
+        text: "To begin with, in terms of the first question, In other words,"
+      },
+      {
+        id: 6, group: "body", label: "Thân bài — Ý 2",
+        vi: "Khung mở đầu vấn đề 2 và 2 ý phụ bằng In fact / In addition:",
+        text: "Regarding the second question, In fact, In addition,"
+      },
+      {
+        id: 7, group: "body", label: "Thân bài — Ý 3",
+        vi: "Khung mở đầu vấn đề 3 và mở rộng bằng Moreover:",
+        text: "When it comes to the third question, from my perspective, Moreover,"
+      },
+      {
+        id: 8, group: "body", label: "Thân bài — Ý 4",
+        vi: "Khung mở đầu vấn đề 4 và mở rộng bằng Furthermore:",
+        text: "As for the fourth question, as you know, Furthermore,"
+      },
+      {
+        id: 9, group: "close", label: "Kết bài — Câu 1",
+        vi: "Khẳng định đã trả lời đầy đủ các câu hỏi:",
+        text: "I hope that I have been able to answer all of your questions."
+      },
+      {
+        id: 10, group: "close", label: "Kết bài — Câu 2",
+        vi: "Sẵn sàng cung cấp thêm thông tin nếu có yêu cầu:",
+        text: "In case you have any more requirements, I would be pleased to provide you with additional information."
+      },
+      {
+        id: 11, group: "close", label: "Kết bài — Câu 3",
+        vi: "Lời mời đừng ngần ngại liên hệ khi cần hỗ trợ:",
+        text: "Please do not hesitate to ask should you need further assistance."
+      },
+      {
+        id: 12, group: "close", label: "Kết bài — Câu 4 & Ký tên",
+        vi: "Câu mong phản hồi và lời chào kết thư chuẩn:",
+        text: "I look forward to hearing from you again. Best regards,"
+      }
+    ];
+
+    let filtered = [...ALL_SENTENCES];
+    let currentIndex = 0;
+    let phase = "preview"; // preview | typing | result
+    let completed = new Set();
+
+    const targetWrap = document.getElementById("targetWrap");
+    const targetBox = document.getElementById("targetBox");
+    const inputEl = document.getElementById("typingInput");
+    const resultBox = document.getElementById("resultBox");
+    const startBtn = document.getElementById("startBtn");
+    const submitBtn = document.getElementById("submitBtn");
+    const reviewBtn = document.getElementById("reviewBtn");
+    const phaseHint = document.getElementById("phaseHint");
+
+    function setGroup(group, btn) {
+      document.querySelectorAll("#groupTabs .pill").forEach(b => b.classList.remove("active"));
+      if (btn) btn.classList.add("active");
+      filtered = group === "all" ? [...ALL_SENTENCES] : ALL_SENTENCES.filter(s => s.group === group);
+      currentIndex = 0;
+      resetToPreview();
+    }
+
+    function resetToPreview() {
+      phase = "preview";
+      const item = filtered[currentIndex];
+      document.getElementById("sentenceTag").textContent = `${item.label} (${currentIndex + 1}/${filtered.length})`;
+      document.getElementById("viMeaning").textContent = item.vi;
+      targetBox.textContent = item.text;
+      targetBox.classList.remove("blurred");
+      targetWrap.classList.remove("is-typing");
+
+      inputEl.value = "";
+      inputEl.disabled = true;
+      inputEl.placeholder = "Bấm 'Bắt đầu' ở bên dưới để mở khóa ô gõ...";
+
+      resultBox.className = "result-box";
+      resultBox.innerHTML = "";
+
+      phaseHint.textContent = "Bước 1: Đọc và ghi nhớ câu mẫu";
+      startBtn.style.display = "inline-block";
+      startBtn.textContent = "Bắt đầu";
+      submitBtn.style.display = "none";
+      reviewBtn.style.display = "none";
+
+      renderList();
+    }
+
+    function startTyping() {
+      phase = "typing";
+      targetBox.classList.add("blurred");
+      targetWrap.classList.add("is-typing");
+
+      inputEl.disabled = false;
+      inputEl.value = "";
+      inputEl.placeholder = "Gõ lại câu mẫu theo trí nhớ, sau đó bấm Submit (hoặc nhấn Enter)...";
+      inputEl.focus();
+
+      resultBox.className = "result-box";
+      resultBox.innerHTML = "";
+
+      phaseHint.textContent = "Bước 2: Gõ lại câu mẫu theo trí nhớ";
+      startBtn.style.display = "none";
+      submitBtn.style.display = "inline-block";
+      reviewBtn.style.display = "inline-block";
+    }
+
+    function normalizeSpaces(str) {
+      return str.trim().replace(/\s+/g, " ").replace(/’/g, "'");
+    }
+
+    function submitAnswer() {
+      if (phase !== "typing") return;
+      phase = "result";
+
+      const item = filtered[currentIndex];
+      const expected = normalizeSpaces(item.text);
+      const actual = normalizeSpaces(inputEl.value);
+
+      // Hiện lại câu mẫu rõ ràng để đối chiếu
+      targetBox.classList.remove("blurred");
+      targetWrap.classList.remove("is-typing");
+      inputEl.disabled = true;
+
+      submitBtn.style.display = "none";
+      reviewBtn.style.display = "none";
+      startBtn.style.display = "inline-block";
+      startBtn.textContent = "Làm lại câu này";
+
+      if (actual === expected) {
+        completed.add(item.id);
+        document.getElementById("doneStat").textContent = `${completed.size}/${ALL_SENTENCES.length}`;
+        phaseHint.textContent = "Kết quả: Chính xác!";
+        resultBox.className = "result-box correct";
+        resultBox.innerHTML = `<div class="result-title">✓ Chính xác! Bạn đã gõ đúng hoàn toàn câu mẫu này.</div>`;
+      } else {
+        phaseHint.textContent = "Kết quả: Chưa chính xác";
+        resultBox.className = "result-box wrong";
+        resultBox.innerHTML = `
+          <div class="result-title">✕ Chưa chính xác. Đối chiếu phần bạn vừa gõ với câu mẫu ở trên:</div>
+          <div class="diff-line">${buildWordDiff(expected, actual)}</div>
+        `;
+      }
+
+      renderList();
+    }
+
+    function buildWordDiff(expected, actual) {
+      if (!actual) return `<span class="diff-err">(Bạn chưa nhập nội dung nào)</span>`;
+      const expWords = expected.split(" ");
+      const actWords = actual.split(" ");
+      const maxLen = Math.max(expWords.length, actWords.length);
+      let out = [];
+      for (let i = 0; i < maxLen; i++) {
+        const aw = actWords[i];
+        const ew = expWords[i];
+        if (aw === undefined) {
+          out.push(`<span class="diff-err">[thiếu: ${escapeHtml(ew)}]</span>`);
+        } else if (aw === ew) {
+          out.push(`<span class="diff-ok">${escapeHtml(aw)}</span>`);
+        } else {
+          out.push(`<span class="diff-err">${escapeHtml(aw)}</span>`);
+        }
+      }
+      return out.join(" ");
+    }
+
+    function escapeHtml(str) {
+      return str.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
+    }
+
+    inputEl.addEventListener("keydown", (e) => {
+      if (e.key === "Enter") {
+        e.preventDefault();
+        submitAnswer();
+      }
+    });
+
+    function nextSentence() {
+      currentIndex = (currentIndex + 1) % filtered.length;
+      resetToPreview();
+    }
+
+    function prevSentence() {
+      currentIndex = (currentIndex - 1 + filtered.length) % filtered.length;
+      resetToPreview();
+    }
+
+    function jumpTo(idx) {
+      currentIndex = idx;
+      resetToPreview();
+    }
+
+    function renderList() {
+      const listEl = document.getElementById("sentenceList");
+      listEl.innerHTML = filtered.map((s, idx) => {
+        const isCurrent = idx === currentIndex ? "current" : "";
+        const isDone = completed.has(s.id) ? "done" : "";
+        const mark = completed.has(s.id) ? "✓" : (idx + 1);
+        return `
+          <div class="s-item ${isCurrent} ${isDone}" onclick="jumpTo(${idx})">
+            <span class="s-check">${mark}</span>
+            <span class="s-label">${s.label}</span>
+            <span class="s-preview">${escapeHtml(s.text)}</span>
+          </div>
+        `;
+      }).join("");
+    }
+
+    resetToPreview();
+  </script>
+</body>
+</html>
